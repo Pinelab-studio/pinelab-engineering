@@ -8,7 +8,7 @@ Set up self-contained tests using Playwright with mocked APIs for storefronts, a
 
 ## 1. Inspect and choose coverage
 
-Load `get_coding_best_practices` for scenario approval, independent expectations, and shared testing rules. For Vendure work, also load `get_vendure_best_practices`. Inspect package scripts, runtime versions, runners, and CI from each application's package root. Preserve compatible tooling; agree replacements and intended outcomes before setup.
+Consult Pinelab’s Coding Best Practices and Testing Best Practices for scenario approval, independent expectations, and shared testing rules. For Vendure work, also consult Vendure Best Practices. Inspect package scripts, runtime versions, runners, and CI from each application's package root. Preserve compatible tooling; agree replacements and intended outcomes before setup.
 
 Use deep-module testing: enter through a small public interface with internal collaborators kept real. Replace only external or nondeterministic boundaries, not every internal component or function. Do not expose private helpers solely for tests.
 

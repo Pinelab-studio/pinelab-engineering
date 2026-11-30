@@ -8,7 +8,7 @@ Set up automated quality checks, isolated tests, and clear completion commands f
 
 ## 1. Inspect and agree
 
-Before changes, load `get_coding_best_practices`; also load `get_vendure_best_practices` for Vendure work. These MCP tools provide the existing coding and testing rules.
+Before changes, consult Pinelab’s Coding Best Practices and Testing Best Practices. Also consult Vendure Best Practices for Vendure work.
 
 Inspect `AGENTS.md`, package roots, package managers, lockfiles, runtime versions, scripts, frameworks, generated files, and CI. Run existing checks from each owning package root and record baseline failures. Ask before replacing existing tooling. Agree architectural boundaries from the current repository, rather than imposing another project's folder layout. Report existing violations and agree cleanup scope before fixing them. Agree initial test scenarios; setup is not a full regression-testing project.
 
@@ -42,11 +42,11 @@ Use framework-aware checks where needed, such as `astro check` for Astro. Ensure
 
 ## 3. Establish the test setup
 
-Load `get_recipe` with ID `recipes/pinelab-testing` and follow its setup and verification steps for each application. It owns test locations, storefront SSR/browser mocks, required Vendure unit and feature-module E2E suites, isolation, and verification commands. Use the scenarios agreed in step 1; record supported commands and coverage limits in the project handover.
+Follow the setup and verification steps in the *Testing Vendure backends and storefronts* recipe for each application. It owns test locations, storefront SSR/browser mocks, required Vendure unit and feature-module E2E suites, isolation, and verification commands. Use the scenarios agreed in step 1; record supported commands and coverage limits in the project handover.
 
 ## 4. Document and enforce
 
-Keep one project-owned `AGENTS.md` at the repository root. Describe project structure, test principles and locations, real versus mocked services, and exact verification commands with working directories. Include required completion checks and instructions to load applicable MCP best practices. Avoid duplicating this guidance in application or feature directories.
+Keep one project-owned `AGENTS.md` at the repository root. Describe project structure, test principles and locations, real versus mocked services, and exact verification commands with working directories. Include required completion checks and instructions to consult applicable best practices. Avoid duplicating this guidance in application or feature directories.
 
 Require CI to install from lockfiles and run quality checks and agreed tests for changes to either application. Generate required code before tools resolve its imports, locally and in CI. Keep checks read-only and local hooks optional.
 

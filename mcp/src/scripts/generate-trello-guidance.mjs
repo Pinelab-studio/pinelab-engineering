@@ -2,8 +2,7 @@ import { readdir, readFile, mkdir, writeFile } from "node:fs/promises";
 import { includedDocuments } from "../included-documents.ts";
 
 /**
- * Build the Workers article catalogue from repository Markdown.
- * Bundle workflows, inclusion-only references, best practices and on-demand recipes; arbitrary paths are excluded.
+ * Validate documentation inclusions and bundle only the Kanban guidance for Trello discovery.
  * Runs before checks/tests and during Wrangler builds; output is generated, not committed.
  * Paths use import.meta.url so generation does not depend on the invoking shell's cwd.
  */
@@ -19,11 +18,10 @@ for (const folder of ["workflow", "workflow/references", "best-practices", "reci
     });
   }
 }
-// Fail publication before writing a catalogue with broken or circular inclusions.
+// Keep checking all source docs even though the Worker only serves Trello guidance.
 for (const article of articles) includedDocuments(article, articles);
-// Replace the whole catalogue so removed/renamed articles cannot linger in the deployed bundle.
+const kanban = articles.find(({ id }) => id === "workflow/pinelab-trello-kanban");
+if (!kanban) throw new Error("Missing Pinelab Trello Kanban guidance");
+const guidance = includedDocuments(kanban, articles).map(({ text }) => text).join("\n\n---\n\n");
 await mkdir(generated, { recursive: true });
-await writeFile(
-  new URL("skills.json", generated),
-  JSON.stringify(articles, null, 2) + "\n",
-);
+await writeFile(new URL("trello-guidance.json", generated), JSON.stringify(guidance) + "\n");

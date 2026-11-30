@@ -27,7 +27,7 @@ Tests are executable specifications of behaviour through public interfaces. They
 - Do not make external network requests. Local test servers and isolated test databases are allowed; external platforms must be replaced at their system boundary.
 - Verify real external-platform connectivity with explicit manual scripts, never files named `.spec.ts` or `.test.ts`.
 - Control time, randomness, fixtures, and persistent state so tests are repeatable and do not depend on execution order.
-- Never use arbitrary sleeps such as waiting ten seconds. Wait for an observable condition, for example `await waitFor(() => someCondition === true)`, using the test framework's bounded condition-wait helper.
+- Never use arbitrary sleeps such as waiting ten seconds. Wait for an observable condition, for example `await waitFor(() => someCondition === true)`.
 
 ## Mock only system boundaries
 

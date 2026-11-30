@@ -61,24 +61,15 @@ test("MCP end-to-end through workerd with a mock Trello HTTP boundary", { timeou
 
   const valid = await start();
   try {
-    await t.test("both configured API keys authenticate with read/write access", async () => {
+    await t.test("both configured API keys authenticate", async () => {
       for (const key of [bearer, "b".repeat(64)]) {
         const response = await fetch(valid.endpoint, {
           method: "POST",
           headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", Accept: "application/json, text/event-stream" },
-          body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "get_refine", arguments: {} } }),
+          body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
         });
         assert.equal(response.status, 200);
       }
-    });
-    await t.test("skill read succeeds with bearer token", async () => {
-      const client = await connect(valid.endpoint);
-      try {
-        const result = await client.callTool({ name: "get_refine", arguments: {} });
-        assert.notEqual(result.isError, true);
-        assert.match(JSON.stringify(result), /Refine an existing Pinelab card/);
-        assert.equal(requests.length, 0);
-      } finally { await client.close(); }
     });
     await t.test("board context includes lists, labels and members", async () => {
       const client = await connect(valid.endpoint);
@@ -149,23 +140,11 @@ test("MCP end-to-end through workerd with a mock Trello HTTP boundary", { timeou
         });
       } finally { await client.close(); }
     });
-    await t.test("workflow skill descriptions include pinelab", async () => {
+    await t.test("only Trello is exposed, with guidance available on demand and HTTP authentication enforced", async () => {
       const client = await connect(valid.endpoint);
       try {
         const { tools } = await client.listTools();
-        const workflows = ["get_review", "get_refine", "get_implement", "pinelab_trello"];
-        assert.ok(!tools.some(({ name }) => name === "get_kanban_priorities"));
-        for (const name of [...workflows, "get_coding_best_practices"]) {
-          assert.ok(tools.some((tool) => tool.name === name), `Missing tool: ${name}`);
-        }
-        const missing = tools.filter((tool) => workflows.includes(tool.name) && !/\bpinelab\b/i.test(tool.description!)).map((tool) => tool.name);
-        assert.deepEqual(missing, [], `Descriptions missing pinelab:\n${missing.join("\n")}`);
-      } finally { await client.close(); }
-    });
-    await t.test("discovery, skill catalogue and HTTP security regressions", async () => {
-      const client = await connect(valid.endpoint);
-      try {
-        assert.ok((await client.listTools()).tools.some((tool) => tool.name === "pinelab_trello"));
+        assert.deepEqual(tools.map(({ name }) => name), ["pinelab_trello"]);
         const before = requests.length;
         const help = await client.callTool({ name: "pinelab_trello", arguments: {} });
         assert.notEqual(help.isError, true);
@@ -193,7 +172,7 @@ test("MCP end-to-end through workerd with a mock Trello HTTP boundary", { timeou
     for (const [name, args] of [
       ["pinelab_trello", { action: "create_card", input: { title: "Never create", description: "Denied" } }],
       ["pinelab_trello", { action: "get_card", input: { card: "card" } }],
-      ["get_refine", {}],
+      ["pinelab_trello", {}],
     ] as const) {
       await t.test(`${name} fails with HTTP 403 without bearer token`, async () => {
         requests.length = 0;
@@ -222,8 +201,8 @@ test("MCP end-to-end through workerd with a mock Trello HTTP boundary", { timeou
           assert.match(JSON.stringify(result), /Trello configuration is incomplete/);
           assert.equal(requests.length, 0);
           // The server remains usable after rejecting a Trello call.
-          const skill = await client.callTool({ name: "get_refine", arguments: {} });
-          assert.notEqual(skill.isError, true);
+          const help = await client.callTool({ name: "pinelab_trello", arguments: {} });
+          assert.notEqual(help.isError, true);
           assert.equal(requests.length, 0);
         } finally { await client.close(); }
       });

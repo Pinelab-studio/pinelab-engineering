@@ -41,10 +41,10 @@ async function generate(includedDocument: string) {
     await mkdir(join(root, "docs/workflow/references"), { recursive: true });
     await mkdir(join(root, "docs/recipes"), { recursive: true });
     await mkdir(join(root, "docs/best-practices"), { recursive: true });
-    await copyFile(new URL("./scripts/generate-skills.mjs", import.meta.url), join(root, "mcp/src/scripts/generate-skills.mjs"));
+    await copyFile(new URL("./scripts/generate-trello-guidance.mjs", import.meta.url), join(root, "mcp/src/scripts/generate-trello-guidance.mjs"));
     await copyFile(new URL("./included-documents.ts", import.meta.url), join(root, "mcp/src/included-documents.ts"));
     await writeFile(join(root, "docs/workflow/review.md"), `---\nincludedDocuments:\n  - ${includedDocument}\n---\nReview`);
-    return spawnSync(process.execPath, ["--import", import.meta.resolve("tsx"), join(root, "mcp/src/scripts/generate-skills.mjs")], { encoding: "utf8" });
+    return spawnSync(process.execPath, ["--import", import.meta.resolve("tsx"), join(root, "mcp/src/scripts/generate-trello-guidance.mjs")], { encoding: "utf8" });
   } finally {
     await rm(root, { recursive: true, force: true });
   }

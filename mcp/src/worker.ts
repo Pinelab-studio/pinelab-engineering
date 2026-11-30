@@ -2,7 +2,6 @@ import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/
 import { createMcpServer } from "./mcp.js";
 import { loadConfig, type Environment } from "./config.js";
 import { authenticate } from "./auth.js";
-import articles from "./generated/skills.json" with { type: "json" };
 
 /** Cloudflare string bindings, including Trello credentials and per-user bearer secrets. */
 export type WorkerEnv = Environment;
@@ -26,7 +25,7 @@ export async function handleMcpRequest(request: Request, env: WorkerEnv, evaluat
   if (request.method !== "POST")
     return new Response(null, { status: 405, headers: { Allow: "POST" } });
 
-  const server = await createMcpServer(config, authorization, async () => articles);
+  const server = createMcpServer(config, authorization);
   // JSON responses finish within this request, so no shared sessions or Durable Objects are needed.
   const transport = new WebStandardStreamableHTTPServerTransport({
     sessionIdGenerator: undefined,

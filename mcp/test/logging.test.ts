@@ -22,12 +22,12 @@ async function fixture(t: TestContext, mode: "http" | "json" | "network") {
   upstream.listen(0, "127.0.0.1");
   await new Promise<void>((resolve) => upstream.once("listening", resolve));
   t.after(() => { upstream.close(); });
-  const server = await createMcpServer({
+  const server = createMcpServer({
     apiBase: `http://127.0.0.1:${(upstream.address() as { port: number }).port}`,
     board: "board", key: redactionKey, token,
     users: [{ username: "test", token: bearer, permissions: ["read"] }],
     env: {},
-  }, `Bearer ${bearer}`, async () => []);
+  }, `Bearer ${bearer}`);
   const client = new Client({ name: "logging-test", version: "1" });
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
   await server.connect(serverTransport);

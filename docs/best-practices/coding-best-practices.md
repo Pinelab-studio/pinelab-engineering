@@ -18,7 +18,7 @@ These guidelines bias toward caution over speed. For trivial tasks, use judgment
 **Don't assume. Don't hide confusion. Surface tradeoffs.**
 
 Before implementing:
-- State assumptions explicitly. Resolve product questions during refinement; when using `get_implement`, reuse refinement and make conservative in-scope technical choices without another interview.
+- State assumptions explicitly. Resolve product questions during refinement; when implementing a refined card, reuse refinement and make conservative in-scope technical choices without another interview.
 - Do not silently override settled requirements. Record technical choices and report concrete conflicts that prevent safe implementation.
 - If a simpler approach exists, say so. Push back when warranted.
 

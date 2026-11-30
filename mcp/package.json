@@ -6,13 +6,13 @@
     "node": ">=22"
   },
   "scripts": {
-    "start": "npm run generate:skills && wrangler dev",
-    "generate:skills": "tsx src/scripts/generate-skills.mjs",
+    "start": "wrangler dev",
+    "generate:trello-guidance": "tsx src/scripts/generate-trello-guidance.mjs",
     "generate:tools": "tsx src/scripts/generate-tools.ts",
-    "build": "npm run generate:skills && npm run generate:tools",
-    "pretest": "npm run generate:skills",
+    "build": "npm run generate:trello-guidance && npm run generate:tools",
+    "pretest": "npm run generate:trello-guidance",
     "test": "tsx --test src/*.test.ts test/*.test.ts",
-    "precheck": "npm run generate:skills",
+    "precheck": "npm run generate:trello-guidance",
     "check": "tsc --noEmit",
     "dev:worker": "wrangler dev",
     "dev:no-auth": "wrangler dev src/no-auth-worker.ts --local --ip 127.0.0.1 --port 8787",

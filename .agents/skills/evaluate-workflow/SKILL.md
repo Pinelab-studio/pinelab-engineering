@@ -1,21 +1,19 @@
 ---
 name: evaluate-workflow
-description: Manually evaluate a local MCP workflow's instructions and proposed execution steps without executing the workflow. Accepts a document tool call.
+description: Evaluate the local Trello MCP's Kanban guidance without executing any Trello actions.
 disable-model-invocation: true
 ---
 # Evaluate MCP Tool Instructions
 
-Statically evaluate a supplied MCP tool call, e.g. `get_implement({})`, without executing its instructions.
+Statically evaluate `pinelab_trello({})` without executing its instructions.
 
 Assume the MCP server is running via `npm run dev:no-auth` from `mcp/`.
 
 ## 1. Fetch
 
-- Parse the tool name and JSON arguments; ask if unclear.
 - From `mcp/`, use Node with `@modelcontextprotocol/sdk` (`Client`, `StreamableHTTPClientTransport`).
-- Connect to `http://localhost:8787/mcp`, call the tool, and close the client.
-- No authentication. Never send credentials.
-- Only allow documentation loaders (`get_*`) or `pinelab_trello` with empty arguments. Reject operational calls.
+- Connect to `http://localhost:8787/mcp`, call `pinelab_trello` with empty arguments, and close the client.
+- Never send credentials or call a Trello action.
 - Report errors. Never substitute source files or a deployed MCP.
 
 ## 2. Evaluate, don't execute

@@ -1,7 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { createMcpServer } from "./mcp.js";
@@ -98,7 +97,7 @@ async function scenario(
   completionActions = [];
   completedCards = {};
   const trello = await listen(fake);
-  const server = await createMcpServer({
+  const server = createMcpServer({
       apiBase: trello.url,
       board: "board",
       key: "key",
@@ -108,7 +107,7 @@ async function scenario(
         { username: "Writer", token: "writer-secret".repeat(4), permissions: ["write"] },
       ],
       env: {},
-    }, token ? `Bearer ${token.repeat(4)}` : undefined, async () => JSON.parse(await readFile(new URL("./generated/skills.json", import.meta.url), "utf8")));
+    }, token ? `Bearer ${token.repeat(4)}` : undefined);
   const client = new Client({ name: "test", version: "1" });
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
   try {

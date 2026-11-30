@@ -1,4 +1,5 @@
-import type { Article } from "./mcp.js";
+/** Markdown document identified by a directory/filename ID without its extension. */
+type Article = { id: string; text: string };
 
 /** Resolve declared repository-relative documents, rejecting missing references and cycles. */
 export function includedDocuments(article: Article, articles: Article[]): Article[] {

@@ -1,4 +1,4 @@
-- Documentation is exposed through MCP. Do not link to local files or tell consumers to read repository paths.# Pinelab Engineering
+# Pinelab Engineering
 
 * Always run `npm run build` in dir `mcp/` after making changes, so that the documentation and MCP is up to date.
 
@@ -15,7 +15,7 @@
 - `includedDocuments` may contain only Markdown paths under `docs/workflow/references/`, never workflows, best practices, recipes, or other documents outside that directory. Keep references inclusion-only; do not expose them as MCP tools or recipes.
 - Only include absolutely mandatory documents; allow harnesses to discover other resources themselves when needed, not forcing it in context via includedDocuments.
 - Do not reference other tool calls or local files. Include required guidance with `includedDocuments`.
-- Documentation is exposed through MCP. Do not link to local files or tell consumers to read repository paths.
+- Only Trello board guidance is served by MCP. Do not link to local files or tell consumers to read repository paths.
 
 ## Best practices
 
@@ -39,4 +39,4 @@
 ## Sources, generated files, and checks
 
 - Edit source Markdown in `/docs`, not generated files `mcp/src/generated` catalogues.
-- For MCP catalogue/discovery changes, run `npm test` and `npm run check` from `mcp/`; both regenerate the catalogue.
+- For MCP guidance or discovery changes, run `npm test` and `npm run check` from `mcp/`; both regenerate the Trello guidance.
